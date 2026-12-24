@@ -1,25 +1,27 @@
 #!/usr/bin/env python3
-"""Chapter Two Is Non-Negotiable.
+"""The New Manager Rejected My Request.
 
-One line (<160 chars): late because the cat fell asleep on the work
-shoes and a small accomplice has made moving her impossible.
-Writes entry.txt to the first writable of /output, $MAKEFUN_OUTPUT_DIR,
-output/, or ./ (stdlib only).
+One line (<160 chars): late because the cat sat on the shoes, the
+daughter promoted her to manager, and the request to leave was
+already rejected. Writes entry.txt to the first writable of
+/output, $MAKEFUN_OUTPUT_DIR, output/, or ./ (stdlib only).
 """
 import os
 from pathlib import Path
 
 ENTRY = (
-    "Sorry, stuck at the door at 8:10: Waffle is asleep across both "
-    "my work shoes, my son is reading her a bedtime story, and "
-    "chapter two is non-negotiable."
+    "Boss, bad news: Mochi sat on my shoes at 8:05, my daughter "
+    "declared her the new manager, and she's already rejected my "
+    "request to leave."
 )
 
 
 def check():
+    # Gate: one line, 1-159 chars, no wrapping quotes or padding.
     assert 1 <= len(ENTRY) <= 159, len(ENTRY)
     assert "\n" not in ENTRY
     assert ENTRY.strip() == ENTRY
+    assert not ENTRY.startswith('"')
 
 
 def candidates():
